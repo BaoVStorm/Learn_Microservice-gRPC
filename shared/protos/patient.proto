@@ -1,0 +1,33 @@
+syntax = "proto3";
+package patient.v1;
+
+service PatientService {
+    rpc CreatePatient (CreatePatientRequest) returns (CreatePatientResponse) {}
+    rpc GetPatient (GetPatientRequest) returns (GetPatientResponse) {}
+    rpc ListPatients (ListPatientsRequest) returns (ListPatientsResponse) {}
+}
+
+message CreatePatientRequest { 
+    string email = 1; 
+    string firstName = 2; 
+    string lastName = 3; 
+    string physicianId = 4; 
+}
+message CreatePatientResponse { string id = 1; }
+
+message GetPatientRequest { string id = 1; }
+message GetPatientResponse {
+    string id = 1;
+    string email = 2;
+    string firstName = 3;
+    string lastName = 4;
+    string physicianId = 5;
+}
+
+message ListPatientsRequest { int32 page = 1; int32 limit = 2; }
+message ListPatientsResponse {
+    repeated GetPatientResponse data = 1; 
+    int32 page = 2; 
+    int32 total = 3; 
+    int32 totalPages = 4;
+}

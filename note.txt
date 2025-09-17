@@ -1,0 +1,24 @@
+- format được proto thì cần ex
+npm i -D prettier prettier-plugin-proto
+- thêm này vào .prettier
+"plugins": ["prettier-plugin-proto"],
+
+
+--------- sau khi cấu hình xong muốn chạy được trên docker thì 
+# đứng tại thư mục gốc ms-grpc-demo
+docker compose up --build -d
+
+# xem log (đang chạy ok nếu đều in dòng “... gRPC on 0.0.0.0:PORT”)
+docker compose logs -f
+
+# test nhanh:
+# 1) Physician có sẵn d_1, d_2 (mặc định in-memory)
+curl http://localhost:8080/physicians/d_1
+
+# 2) Tạo patient mới
+curl -X POST http://localhost:8080/patients \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"a@b.com","firstName":"An","lastName":"Nguyen","physicianId":"d_1"}'
+
+# 3) Lấy patient theo id trả về (vd: p_1699999999999)
+curl http://localhost:8080/patients/p_1699999999999

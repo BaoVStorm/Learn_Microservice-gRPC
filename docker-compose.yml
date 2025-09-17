@@ -1,0 +1,37 @@
+version: '3.9'
+services:
+    physician-service:
+        build: ./services/physician-service
+        image: physician-service
+        container_name: physician-service
+        environment:
+            - PORT=50052
+        ports: ['50052:50052']
+        networks: [demo]
+
+    patient-service:
+        build: ./services/patient-service
+        image: patient-service
+        container_name: patient-service
+        environment:
+            - PORT=50051
+            - PHYSICIAN_ADDR=physician-service:50052
+        depends_on: [physician-service]
+        ports: ['50051:50051']
+        networks: [demo]
+
+    gateway:
+        build: ./gateway
+        image: gateway
+        container_name: gateway
+        environment:
+            - PORT=8080
+            - PATIENT_ADDR=patient-service:50051
+            - PHYSICIAN_ADDR=physician-service:50052
+            - ALLOW_ORIGIN=http://localhost:8080
+        depends_on: [patient-service]
+        ports: ['8080:8080']
+        networks: [demo]
+
+networks:
+    demo: {}

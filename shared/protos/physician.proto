@@ -1,0 +1,25 @@
+syntax = "proto3";
+package physician.v1;
+
+
+service PhysicianService {
+    rpc GetPhysician (GetPhysicianRequest) returns (GetPhysicianResponse) {}
+    rpc ListPhysicians (ListPhysiciansRequest) returns (ListPhysiciansResponse) {}
+}
+
+message GetPhysicianRequest { string id = 1; }
+message GetPhysicianResponse { 
+    string id = 1; 
+    string email = 2; 
+    string title = 3; 
+    string firstName = 4; 
+    string lastName = 5; 
+}
+
+
+message ListPhysiciansRequest { int32 page = 1; int32 limit = 2; }
+message ListPhysiciansResponse { repeated GetPhysicianResponse data = 1; 
+    int32 page = 2; 
+    int32 total = 3; 
+    int32 totalPages = 4; 
+}
